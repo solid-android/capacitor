@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SolidOS</string>
+    <string name="title_activity_main">SolidOS</string>
+    <string name="package_name">net.solidcommunity.solidos</string>
+    <string name="custom_url_scheme">net.solidcommunity.solidos</string>
+</resources>

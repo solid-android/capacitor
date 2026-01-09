@@ -1,0 +1,35 @@
+{
+  "name": "solid-android",
+  "version": "1.0.0",
+  "description": "SolidOS for Android - A native Solid data browser",
+  "main": "index.js",
+  "scripts": {
+    "start": "npx cap serve",
+    "build": "echo 'Static web app - no build required'",
+    "sync": "npx cap sync",
+    "android": "npx cap open android",
+    "android:run": "npx cap run android",
+    "android:build": "npx cap sync android && cd android && ./gradlew assembleDebug",
+    "android:release": "npx cap sync android && cd android && ./gradlew assembleRelease"
+  },
+  "keywords": [
+    "solid",
+    "solidos",
+    "linked-data",
+    "rdf",
+    "android",
+    "capacitor"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/solidos/solidos"
+  }
+}

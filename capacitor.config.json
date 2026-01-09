@@ -1,0 +1,25 @@
+{
+  "appId": "net.solidcommunity.solidos",
+  "appName": "SolidOS",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": [
+      "*.solidcommunity.net",
+      "*.solidweb.org",
+      "*.inrupt.net",
+      "*.solid.community",
+      "solidproject.org"
+    ]
+  },
+  "plugins": {
+    "App": {
+      "androidScheme": "https"
+    }
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#7C4DFF",
+    "webContentsDebuggingEnabled": true
+  }
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#7C4DFF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <title>SolidOS</title>
+
+    <!-- Capacitor -->
+    <script src="js/capacitor.js"></script>
+
+    <!-- mashlib styles -->
+    <link rel="stylesheet" href="https://solidos.github.io/mashlib/dist/mash.css">
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <!-- Loading screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="spinner"></div>
+            <h2>SolidOS</h2>
+            <p>Loading data browser...</p>
+        </div>
+    </div>
+
+    <!-- Main app container -->
+    <div id="app">
+        <!-- Header -->
+        <header id="app-header">
+            <div class="header-content">
+                <button id="menu-btn" class="icon-btn" aria-label="Menu">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor" d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+                    </svg>
+                </button>
+                <h1 id="page-title">SolidOS</h1>
+                <button id="login-btn" class="icon-btn" aria-label="Login">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation drawer -->
+        <nav id="nav-drawer" class="hidden">
+            <div class="nav-header">
+                <div id="user-info">
+                    <div class="avatar" id="user-avatar">?</div>
+                    <div class="user-details">
+                        <span id="user-name">Not logged in</span>
+                        <span id="user-webid" class="webid"></span>
+                    </div>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" data-action="home">Home</a></li>
+                <li><a href="#" data-action="profile">My Profile</a></li>
+                <li><a href="#" data-action="pod">My Pod</a></li>
+                <li><a href="#" data-action="browse">Browse URL</a></li>
+                <li class="divider"></li>
+                <li><a href="#" data-action="settings">Settings</a></li>
+                <li><a href="#" data-action="about">About</a></li>
+            </ul>
+        </nav>
+        <div id="nav-overlay" class="hidden"></div>
+
+        <!-- URL input bar -->
+        <div id="url-bar">
+            <input type="url" id="url-input" placeholder="Enter Solid resource URL..." autocomplete="off">
+            <button id="go-btn">Go</button>
+        </div>
+
+        <!-- Main content - mashlib will render here -->
+        <main id="content">
+            <div id="databrowser"></div>
+        </main>
+
+        <!-- Bottom navigation -->
+        <nav id="bottom-nav">
+            <button class="nav-item active" data-action="home">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" data-action="pod">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/>
+                </svg>
+                <span>Pod</span>
+            </button>
+            <button class="nav-item" data-action="profile">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                <span>Profile</span>
+            </button>
+            <button class="nav-item" data-action="settings">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="currentColor" d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                </svg>
+                <span>Settings</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Login modal -->
+    <div id="login-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Login to Solid</h2>
+            <p>Enter your Solid identity provider URL:</p>
+            <input type="url" id="idp-input" placeholder="https://solidcommunity.net" value="https://solidcommunity.net">
+            <div class="modal-buttons">
+                <button id="cancel-login" class="btn-secondary">Cancel</button>
+                <button id="confirm-login" class="btn-primary">Login</button>
+            </div>
+            <div class="provider-list">
+                <p>Popular providers:</p>
+                <button class="provider-btn" data-idp="https://solidcommunity.net">solidcommunity.net</button>
+                <button class="provider-btn" data-idp="https://solidweb.org">solidweb.org</button>
+                <button class="provider-btn" data-idp="https://inrupt.net">inrupt.net</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Browse URL modal -->
+    <div id="browse-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Browse URL</h2>
+            <p>Enter any Solid resource URL:</p>
+            <input type="url" id="browse-input" placeholder="https://...">
+            <div class="modal-buttons">
+                <button id="cancel-browse" class="btn-secondary">Cancel</button>
+                <button id="confirm-browse" class="btn-primary">Browse</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- mashlib.js -->
+    <script src="https://solidos.github.io/mashlib/dist/mashlib.min.js"></script>
+
+    <!-- App logic -->
+    <script src="js/app.js"></script>
+</body>
+</html>
